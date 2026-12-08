@@ -63,32 +63,44 @@ Never commit real keys. `.env` files are ignored by git.
 |---|---|---|---|
 | `GEMINI_API_KEY` | backend | No | Gemini key. Without it the app runs in Demo mode. |
 | `GEMINI_MODEL` | backend | No | Model name, default `gemini-2.5-flash`. |
-| `FRONTEND_ORIGIN` | backend | In production | Frontend URL allowed by CORS, for example `https://clearread.vercel.app`. |
-| `VITE_API_URL` | frontend | In production | Backend URL, for example `https://clearread-api.onrender.com`. Defaults to `http://127.0.0.1:8000`. |
+| `FRONTEND_ORIGIN` | backend | In production | Frontend URL allowed by CORS, for example `https://clearread-kappa.vercel.app`. |
+| `VITE_API_URL` | frontend | In production | Backend URL, for example `https://clearread-api-seven.vercel.app`. Defaults to `http://127.0.0.1:8000`. |
 
 `VITE_API_URL` is read when the frontend is built, so set it in the hosting dashboard before the first deploy.
 
-## Deploy
+## Deploy on Vercel
 
-### 1. Backend on Render
+Both parts run as Vercel projects, deployed from their own folders with the Vercel CLI.
 
-1. Push the project to GitHub (see below).
-2. On Render, select **New** and **Blueprint**, then connect the repository. Render reads `render.yaml` at the project root.
-3. When prompted, enter `GEMINI_API_KEY` (or leave it empty to run in Demo mode) and `FRONTEND_ORIGIN`, which is the Vercel URL from step 2.
-4. Select **Apply**. The service starts with `uvicorn app.main:app --host 0.0.0.0 --port $PORT` and Render checks `/api/health`.
-5. After deploy, open `https://<service>.onrender.com/api/health` and expect `{"status":"ok"}`.
+### 1. Backend
 
-To create the service by hand instead, use a **Web Service** with root directory `backend`, build command `pip install -r requirements.txt` and the same start command.
+1. `cd backend`
+2. `vercel link --yes --project clearread-api`
+3. `vercel --prod --yes`
 
-### 2. Frontend on Vercel
+Vercel finds the FastAPI app at `app/main.py` and installs `requirements.txt`. `vercel.json` gives the function up to 60 seconds for the AI call. On Vercel the SQLite file lives in `/tmp`, because the rest of the filesystem is read-only.
 
-1. On Vercel, select **Add New Project** and import the same repository.
-2. Set **Root Directory** to `frontend`. Vercel detects Vite and uses `npm run build` with output `dist`.
-3. Add an environment variable `VITE_API_URL` set to the Render URL from step 1.
-4. Select **Deploy**.
-5. If `FRONTEND_ORIGIN` on Render does not match the final Vercel URL, update it and redeploy the backend.
+### 2. Frontend
 
-With the Vercel CLI from the `frontend` folder: `vercel env add VITE_API_URL` then `vercel --prod`.
+1. `cd frontend`
+2. `vercel link --yes --project clearread`
+3. `echo <backend URL> | vercel env add VITE_API_URL production`
+4. `vercel --prod --yes`
+
+### 3. Allow the frontend to call the backend
+
+1. `cd backend`
+2. `echo <frontend URL> | vercel env add FRONTEND_ORIGIN production`
+3. `vercel --prod --yes`
+
+Live addresses:
+
+- Frontend: <https://clearread-kappa.vercel.app>
+- Backend: <https://clearread-api-seven.vercel.app>
+
+To add real AI results, run `vercel env add GEMINI_API_KEY production` in `backend`, enter the key when prompted, then run `vercel --prod --yes` again.
+
+`render.yaml` at the project root is kept as an alternative setup for hosting the backend on Render.
 
 ## Demo script (60 to 90 seconds)
 
@@ -117,7 +129,7 @@ Not yet checked with a screen reader or with Lighthouse and axe in a production 
 
 ## Known limits
 
-- Render's free tier has an ephemeral disk, so saved history resets whenever the service restarts. It also sleeps after inactivity, so the first request can take up to a minute and may show the connection banner until it wakes.
+- On Vercel the database file is temporary and local to each server instance, so saved history does not survive and may be empty or unavailable on a later request. A hosted database is needed for lasting history.
 - Word highlighting uses browser speech events. Browsers without them highlight whole sentences instead.
 - Read aloud and dictation depend on the browser's voices and support.
 
