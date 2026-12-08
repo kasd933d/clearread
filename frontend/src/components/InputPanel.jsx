@@ -54,8 +54,11 @@ export default function InputPanel({
   }, [length, overLimit, announce]);
 
   return (
-    <form onSubmit={onSubmit} className="panel space-y-4" noValidate>
-      <h2 className="text-2xl font-bold">Your text</h2>
+    <form onSubmit={onSubmit} className="panel space-y-6 reveal" noValidate>
+      <div className="section-label">
+        <span className="counter">01</span> / Input
+      </div>
+      <h2 className="display text-4xl md:text-5xl">Your text</h2>
 
       <div>
         <label htmlFor="text-input" className="mb-2 block font-bold">

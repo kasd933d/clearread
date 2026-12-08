@@ -64,8 +64,11 @@ export default function ReaderPanel({
   const empty = !result && !loading;
 
   return (
-    <section aria-labelledby="reader-title" className="panel space-y-6">
-      <h2 id="reader-title" className="text-2xl font-bold">
+    <section aria-labelledby="reader-title" className="panel space-y-6 reveal">
+      <div className="section-label">
+        <span className="counter">02</span> / Reader
+      </div>
+      <h2 id="reader-title" className="display text-4xl md:text-5xl">
         Reading view
       </h2>
 

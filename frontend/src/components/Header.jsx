@@ -1,8 +1,8 @@
 function Logo() {
   return (
     <svg
-      width="36"
-      height="36"
+      width="32"
+      height="32"
       viewBox="0 0 36 36"
       aria-hidden="true"
       focusable="false"
@@ -19,14 +19,14 @@ function Logo() {
 
 export default function Header({ historyRef, historyOpen, onHistoryClick, toolbarOpen, onToolbarToggle }) {
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-        <div className="flex flex-wrap items-baseline gap-x-3">
-          <h1 className="flex items-center gap-2 text-2xl font-bold">
+    <header className="border-b border-border bg-surface">
+      <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4">
+        <div className="flex flex-wrap items-baseline gap-x-4">
+          <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight">
             <Logo />
-            ClearRead
+            <span className="display">ClearRead</span>
           </h1>
-          <p className="text-ink-muted">Understand anything.</p>
+          <p className="text-ink-muted text-sm">Understand anything.</p>
         </div>
         <nav aria-label="Main" className="flex flex-wrap gap-3">
           <button

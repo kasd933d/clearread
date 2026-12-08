@@ -60,12 +60,17 @@ export default function Toolbar({ open, onClose }) {
       id="accessibility-toolbar"
       aria-labelledby="toolbar-title"
       hidden={!open}
-      className="fixed inset-x-0 bottom-0 z-30 max-h-[75vh] space-y-6 overflow-y-auto rounded-t-xl border-2 border-line bg-surface p-4 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] lg:static lg:z-auto lg:max-h-none lg:space-y-5 lg:overflow-visible lg:rounded-xl lg:p-4 lg:shadow-none"
+      className="fixed inset-x-0 bottom-0 z-30 max-h-[75vh] space-y-6 overflow-y-auto rounded-t-2xl border border-border bg-surface p-6 shadow-[0_-8px_32px_rgba(0,0,0,0.4)] lg:static lg:z-auto lg:max-h-none lg:space-y-5 lg:overflow-visible lg:rounded-2xl lg:p-6 lg:shadow-none"
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 id="toolbar-title" className="text-xl font-bold">
-          Accessibility
-        </h2>
+        <div>
+          <div className="section-label mb-2">
+            <span className="counter">03</span> / Settings
+          </div>
+          <h2 id="toolbar-title" className="display text-2xl">
+            Accessibility
+          </h2>
+        </div>
         <button type="button" className="btn btn-secondary lg:hidden" onClick={onClose}>
           Hide
         </button>
