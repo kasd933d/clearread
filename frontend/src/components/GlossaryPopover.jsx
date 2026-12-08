@@ -61,13 +61,13 @@ export default function GlossaryPopover({ item, anchor, onClose }) {
       role="dialog"
       aria-labelledby={titleId}
       tabIndex={-1}
-      className="fixed z-50 w-80 max-w-[calc(100vw-2rem)] rounded-xl border-2 border-line bg-surface p-4 shadow-lg"
+      className="fixed z-50 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-surface p-6 shadow-2xl"
       style={{ top: position?.top ?? 0, left: position?.left ?? 0, visibility: position ? "visible" : "hidden" }}
     >
-      <p id={titleId} className="text-xl font-bold">
+      <p id={titleId} className="display text-2xl mb-3">
         {item.term}
       </p>
-      <p className="mb-3">{item.definition}</p>
+      <p className="mb-4 text-ink-muted">{item.definition}</p>
       <button type="button" className="btn btn-secondary" onClick={() => onClose(true)}>
         Close
       </button>

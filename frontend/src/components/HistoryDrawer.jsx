@@ -91,13 +91,18 @@ export default function HistoryDrawer({ onClose, onOpenDocument, announce }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="history-title"
-        className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l-2 border-line bg-surface shadow-xl"
+        className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-border bg-surface shadow-2xl"
         onKeyDown={onKeyDown}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line p-4">
-          <h2 id="history-title" ref={headingRef} tabIndex={-1} className="text-2xl font-bold">
-            History
-          </h2>
+        <div className="flex items-center justify-between gap-3 border-b border-border p-6">
+          <div>
+            <div className="section-label mb-2">
+              <span className="counter">04</span> / Archive
+            </div>
+            <h2 id="history-title" ref={headingRef} tabIndex={-1} className="display text-3xl">
+              History
+            </h2>
+          </div>
           <button type="button" className="btn btn-secondary" onClick={onClose}>
             Close
           </button>
